@@ -1,0 +1,295 @@
+@import "tailwindcss";
+
+/* ─── Custom Tailwind dark variant ──────────────────────────────────────────── */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* ─── Self-hosted fonts ──────────────────────────────────────────────────────
+   Files go in /public/fonts/. Falls back to system fonts until placed.
+   ─────────────────────────────────────────────────────────────────────────── */
+@font-face {
+  font-family: 'Space Grotesk';
+  src: url('/fonts/SpaceGrotesk-VariableFont_wght.woff2') format('woff2');
+  font-weight: 300 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('/fonts/JetBrainsMono-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ─── Design tokens ───────────────────────────────────────────────────────────
+   Dark theme is the default (:root). Light overrides on [data-theme="light"].
+   ─────────────────────────────────────────────────────────────────────────── */
+:root {
+  color-scheme: dark;
+
+  /* Backgrounds */
+  --bg-primary:       #060b19;
+  --bg-secondary:     #0b132b;
+  --bg-surface:       #111d3a;
+  --bg-surface-hover: #162549;
+  --bg-elevated:      #0d1730;
+
+  /* Borders */
+  --border-subtle:    #1e2f54;
+  --border-strong:    #2c4373;
+
+  /* Text */
+  --text-primary:     #f1f5f9;
+  --text-secondary:   #94a3b8;
+  --text-muted:       #7c8ea8;
+
+  /* Accent — electric blue / cyan. ONE accent, used sparingly. */
+  --accent:           #38bdf8;
+  --accent-strong:    #22d3ee;
+  --accent-contrast:  #04101f;
+  --accent-soft:      rgba(56, 189, 248, 0.10);
+  --accent-border:    rgba(56, 189, 248, 0.30);
+
+  /* Semantic */
+  --success:          #34d399;
+  --error:            #fb7185;
+
+  /* Navbar */
+  --nav-backdrop:     rgba(6, 11, 25, 0.88);
+  --nav-height:       4rem;
+
+  /* Typography */
+  --font-heading: 'Space Grotesk', system-ui, sans-serif;
+  --font-body:    Inter, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono:    'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Animation */
+  --ease-out:  cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-fast:  150ms;
+  --dur-base:  220ms;
+  --dur-slow:  480ms;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  --bg-primary:       #f8fafc;
+  --bg-secondary:     #f1f5f9;
+  --bg-surface:       #ffffff;
+  --bg-surface-hover: #f8fafc;
+  --bg-elevated:      #eef2f7;
+
+  --border-subtle:    #dbe4ef;
+  --border-strong:    #cbd5e1;
+
+  --text-primary:     #0f172a;
+  --text-secondary:   #475569;
+  --text-muted:       #64748b;
+
+  --accent:           #0284c7;
+  --accent-strong:    #0369a1;
+  --accent-contrast:  #ffffff;
+  --accent-soft:      rgba(2, 132, 199, 0.08);
+  --accent-border:    rgba(2, 132, 199, 0.28);
+
+  --success:          #047857;
+  --error:            #be123c;
+
+  --nav-backdrop:     rgba(248, 250, 252, 0.90);
+}
+
+/* ─── Base styles ─────────────────────────────────────────────────────────── */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--nav-height);
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+body {
+  min-height: 100vh;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Selection */
+::selection {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+/* ─── Focus ring ──────────────────────────────────────────────────────────── */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* ─── Typography helpers ──────────────────────────────────────────────────── */
+.font-heading {
+  font-family: var(--font-heading);
+}
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+/* ─── Surface card ────────────────────────────────────────────────────────── */
+.surface-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+}
+
+/* ─── Scroll-reveal animation ─────────────────────────────────────────────── */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity var(--dur-slow) var(--ease-out),
+    transform var(--dur-slow) var(--ease-out);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ─── Hero stagger: each child gets an animation-delay via inline style ────── */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-animate {
+  animation: fadeUp 0.55s var(--ease-out) both;
+}
+
+/* ─── Project card ────────────────────────────────────────────────────────── */
+.project-card {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 0.75rem;
+  padding: 1.5rem;
+  transition:
+    transform var(--dur-base) ease,
+    filter var(--dur-base) ease,
+    border-color var(--dur-base) ease,
+    background-color var(--dur-base) ease;
+  cursor: pointer;
+}
+
+a.project-card:hover,
+a.project-card:focus-visible {
+  transform: scale(1.03);
+  filter: brightness(1.08);
+  border-color: var(--accent-border);
+  background-color: var(--bg-surface-hover);
+}
+
+a.project-card:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* Non-link project cards (no public repo) */
+div.project-card {
+  cursor: default;
+  opacity: 0.8;
+}
+
+/* ─── Filter fade transition ──────────────────────────────────────────────── */
+@keyframes cardFadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.card-enter {
+  animation: cardFadeIn 0.22s var(--ease-out) both;
+}
+
+/* ─── Skill chip ─────────────────────────────────────────────────────────── */
+.skill-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-elevated);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  transition: border-color var(--dur-fast) ease, color var(--dur-fast) ease;
+}
+.skill-chip:hover {
+  border-color: var(--accent-border);
+  color: var(--text-primary);
+}
+
+/* ─── Form inputs ─────────────────────────────────────────────────────────── */
+.form-input {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.625rem 0.875rem;
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-strong);
+  border-radius: 0.5rem;
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
+  transition: border-color var(--dur-fast) ease;
+}
+.form-input::placeholder {
+  color: var(--text-muted);
+}
+.form-input:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+/* ─── Reduced-motion overrides ─────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .hero-animate {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  a.project-card:hover,
+  a.project-card:focus-visible {
+    transform: none; /* keep brightness + border colour change */
+  }
+
+  .card-enter {
+    animation: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+  }
+}
