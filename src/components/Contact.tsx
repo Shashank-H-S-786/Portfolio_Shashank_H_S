@@ -1,4 +1,4 @@
-git init'use client';
+'use client';
 
 import { useRef, useState, type FormEvent } from 'react';
 import { Copy, Check, MapPin, Phone, Mail } from 'lucide-react';
